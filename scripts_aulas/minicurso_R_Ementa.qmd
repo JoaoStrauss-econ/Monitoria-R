@@ -1,0 +1,44 @@
+---
+title: "Minicurso de R para Economistas"
+author: "João Strauss"
+date: today
+format:
+  html:
+    theme: flatly
+    toc: true
+    toc-depth: 3
+    toc-location: left
+    number-sections: true
+    smooth-scroll: true
+    code-fold: show
+    code-tools: true
+    highlight-style: a11y
+    df-print: paged
+    include-in-header:
+      - text: |
+          <link rel="preconnect" href="https://fonts.gstatic.com">
+          <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    css: styles2.css
+    page-layout: article
+    embed-resources: true
+editor: visual
+---
+
+
+## Introdução
+
+Este minicurso tem como objetivo introduzir o uso da linguagem **R** para estudantes da área de Economia.\
+A proposta é fornecer uma base prática e acessível, abordando desde a instalação e primeiros comandos até aplicações em **econometria** e **séries temporais**.
+
+## Ementa
+
+-   **Capítulo 1 — Introdução ao R**: instalação, configuração e interface do R/RStudio; noções de script, console e ambiente.
+-   **Capítulo 2 — Operações Básicas**: variáveis, operações aritméticas e operadores lógicos; ajuda e documentação.
+-   **Capítulo 3 — Estruturas e Manipulação de Dados**: tipos/estruturas (vetores, matrizes, listas, data frames), criação e transformação.
+-   **Capítulo 4 — Pacotes e Funções**: instalar/carregar pacotes; criar funções próprias e documentá-las.
+-   **Capítulo 5 — Ecossistema Tidyverse**: dplyr, lubridate, ggplot2 e pipelines (%\>%); código legível e conciso.
+-   **Capítulo 6 — Lógica de Programação**: condicionais (if/ifelse/case_when), laços (for/while), purrr::map e vetorização.
+-   **Capítulo 7 — Visualização de Dados**: gráficos com ggplot2; visualizações interativas (plotly, reactable); tabelas/relatórios.
+-   **Capítulo 8 — Importação e Exportação de Dados**: leitura de .csv/.xlsx/.dta/.rds e exportação; organização e reprodutibilidade.
+-   **Capítulo 9 — Econometria e Modelagem no R**: estatísticas descritivas, regressão linear, apresentação de resultados (stargazer).
+-   **Capítulo 10 — Aplicações em Séries Temporais**: manipulação e modelos básicos (ARIMA); avaliação inicial.

@@ -1,0 +1,490 @@
+---
+title: "Minicurso de R para Economistas"
+author: "João Strauss"
+date: today
+format:
+  html:
+    theme: flatly
+    toc: true
+    toc-depth: 3
+    toc-location: left
+    number-sections: true
+    smooth-scroll: true
+    code-fold: show
+    code-tools: true
+    highlight-style: a11y
+    df-print: paged
+    include-in-header:
+      - text: |
+          <link rel="preconnect" href="https://fonts.gstatic.com">
+          <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    css: styles2.css
+    page-layout: article
+    embed-resources: true
+editor: visual
+---
+
+## Duas Etapas iniciais
+
+Precisamos, nessa ordem:
+
+**1. Instalar o R** (*linguagem de programação*)
+
+**2. Instalar o Rstudio** (*IDE - Ambiente de trabalho*)
+
+## Instalação
+
+**1.** Entre no link: <a href="https://posit.co/download/rstudio-desktop" target="_blank">Página de download do RStudio Desktop</a>
+
+**2.** Clique em **Download R**
+
+**3.** Escolha seu sistema operacional (Estarei assumindo windows nesse passo a passo):
+
+![](imagens/downloadR_Sistema_operacional.png){fig-align="center" width="60%"}
+
+**4.** Selecione **base** e finalize o download
+
+![](imagens/downloadR_base.png){fig-align="center" width="60%"}
+
+**5.** Volte para tela inicial de download e instale agora o Rstudio.
+
+(Para um passo a passo mais detalhado, ver o vídeo abaixo.)
+
+<a href="https://www.youtube-nocookie.com/embed/5kyZJv-pINQ" target="_blank">Video de Download do R</a>
+
+## Interface do RStudio
+
+<a href="https://www.youtube-nocookie.com/embed/9QfbrmE0Xto" target="_blank">Video sobre funcionalidades do RStudio</a>
+
+Abrindo o Rstudio pela primeira vez, espera-se que o usuário veja algo do tipo:
+
+![](imagens/Rstudio_primeiravisao.png){fig-align="center" width="100%"}
+
+Algumas diferenças estéticas podem aparecer dependendo da versão ou das preferências iniciais. O usuário pode personalizar a aparência em **Tools** → **Global Options** → **Appearance**.
+
+De todo modo, essa é a essência do nosso ambiente de trabalho. Logo de início, percebemos três painéis principais: **Console**, **Enviroment**, **Files/Plots/Packages/...**.
+
+Antes de detalharmos a função de cada painel, vamos adicionar um quarto, que será central em nosso aprendizado: o **Script**. Para criá-lo, clique em **File** → **New File** → **R Script**. A tela deve ficar parecida com a seguinte:
+
+![](imagens/Rstudio_segundavisao.png){fig-align="center" width="100%"}
+
+Note que o **Console** agora aparece na parte inferior, enquanto o **Script** ocupa a parte superior. Vamos entender melhor o papel de cada painel:
+
+1)  **Script**: É aqui que escrevemos nossos códigos de forma estruturada, como um “documento de trabalho”. Um script pode ter várias linhas, organizadas em sequência. Quando executamos o script, as linhas são processadas na ordem definida pelo usuário.
+
+2)  **Console**: Permite executar comandos de forma imediata, linha a linha. É útil para testar rapidamente trechos de código ou corrigir erros pontuais (veremos mais a frente). No entanto, os comandos digitados diretamente no console não ficam salvos para referência futura, ao contrário do que ocorre no script.
+
+3)  **Enviroment**: Mostra todos os objetos criados durante a sessão: data frames, vetores, listas, variáveis etc. Serve como um “painel de memória” do RStudio.
+
+4)  **Files/Plots/Packages**: Esse painel reune diferentes abas. As suas funcionalidades ficarão intuitivas uma vez que começarmos a praticar. **Files** nos permite navegar entre pastas e arquivos do computador (será bastante útil quando criarmos o nosso primeiro **Projeto**, *ainda nesse capitulo*). Em **Plots** exibe gráficos gerados pelo código. É indispensável para visualizar resultados de forma clara.
+
+As demais funcionalidades aparecerão no decorrer do curso de forma natural. Para um melhor detalhamento dessas funcionalidades, ver o vídeo.
+
+## Criando um projeto
+
+O último passo que precisamos dar para finalmente começar a efetivamente começar a programar é criar um projeto. Para isso, clique no símbolo do canto superior direito **Project (none)** -\> **New Project**. Estou assumindo que não temos nenhuma pasta já definida onde queremos criar o nosso projeto, nesse caso clicamos em **New Directory** -\> **New Project**. Escolha o local onde esteramos criando a pasta do projeto e o nome do projeto. Para finalizar, clique em **Create Project**. Caso haja alguma dúvida em relação a criação do projeto, veja o final do vídeo acima.
+
+## Operações Básicas
+
+Farei um breve resumo das **Operações Básicas** em texto. Mas o leitor deve encontrar mais profundidade (embora não muita) no vídeo abaixo. De todo modo, os conceitos só ficarão intuitivos com a prática.
+
+<a href="https://www.youtube-nocookie.com/embed/ShkbnVVGWd0" target="_blank">Video sobre Operações Aritiméticas no R</a>
+
+### Operações Aritméticas
+
+Vejamos como fazemos para **Somar, multiplicar, potenciar, etc.** em diferentes tipos de dados:
+
+**Esclares**: Aqui as coisas são como parecem ser de imediato. Para somar dois números basta fazer: **Número1 + Número2**, **Número1 - Número2**, etc. Faça, como exercício, pelo menos algumas operações básicas dessa no console (veja como o resultado é "imediato"), em seguida, escreva no Script. Para efetuar a linha de código no script podemos fazer de duas maneiras, ou clicamos em **Run** que fica no canto superior direito do Script (isso irá rodar o código inteiro), ou, de maneira mais simples, selecionamos a linha que desejamos rodar e clicamos **ctrl** + **enter** no teclado. Faça o teste para alguns exemplos (ex: 5 + 7, 15 \* 8, 14 / 7, etc.)
+
+Vejamos, rapidamente, como funcionam essas operações em outros tipos de dados.
+
+::: panel-tabset
+### Vetores
+
+`Vetor` é a estrutura mais simples. Um conjunto de elementos do mesmo tipo (números, textos ou lógicos), dispostos unidimensionalmente (só uma columa).
+
+`c()` `(combine)` cria um vetor juntando valores.
+
+```{r}
+a = c(10, 20, 30)
+a = a + 5
+print(a)
+
+b = c("João", "Clara", "Abacate", "Strogonoff")
+print(b)
+```
+
+### Data frames
+
+`Data frame` é uma tabela de dados em formato retangular (linhas × colunas), onde cada coluna é um vetor, mas cada um pode ter um tipo diferente (numérico, texto, data, etc.).
+
+`data.frame()` cria um data frame, organizando vetores em colunas.
+
+```{r}
+df = data.frame("Nome" = c('João', 'Clara', 'Pedro'),
+                "Idade" = c(22, 23, 24),
+                "Altura" = c(1.73, 1.56, 1.67))
+
+print(df)
+```
+
+Utilizamos os "" para texto.
+
+Agora façamos algumas operações aritméticas no dataframe.
+
+```{r}
+# Adicionando uma coluna com o dobro das idades:
+df$Idade_dobrada = df$Idade * 2
+
+# Adicionando uma coluna que seja Idade * Altura
+df$Idade_x_Altura = df$Idade * df$Altura
+
+#Adicionando uma coluna que seja a média das alturas
+df$Altura_media = mean(df$Altura)
+
+print(df)
+
+```
+
+### Listas
+
+Listas são uma coleção heterogênea, ou seja, podem guardar objetos de tipos diferentes (vetores, data frames, funções, etc.).
+
+`list()` cria uma lista, permitindo combinar objetos de tipos diferentes.
+
+```{r}
+
+lista = list(Nome = c("João", "Pedro"),
+             Idade = c(22, 24),
+             Altura = c(1.73, 1.67))
+
+print(lista)
+```
+
+Podemos também fazer uma operação aritmética em uma lista.
+
+```{r}
+
+lista$Idade = lista$Idade * 2
+
+print(lista)
+
+```
+:::
+
+### Comparação entre Vetor, Lista e Data Frame
+
+| Estrutura | O que é | Exemplo de criação | Observações |
+|--------------|-------------------------|--------------------|--------------|
+| **Vetor** | Conjunto de elementos **do mesmo tipo** | `c(1, 2, 3, 4)` | Estrutura unidimensional |
+| **Lista** | Coleção **heterogênea** (tipos diferentes) | `list(nome="Clara", idade=23)` | Pode conter vetores, data frames, funções etc. |
+| **Data frame** | Tabela (linhas × colunas), cada coluna é um vetor | `data.frame(Nome=c("João","Clara","Pedro"), Idade=c(22,23,24))` | Como no Excel |
+
+
+### Declarando variáveis
+
+Algo bastante útil e extremamente recorrente é "guardarmos" os resultados de certas operações em objetos. Isso pode ser feito no R, dentre outras formas, utilizando o operador "=". Por exemplo:
+
+```{r}
+nomes = c('João', 'Pedro', 'Caio')
+idades = c(22, 24, 30)
+
+lista = list(Nome = nomes, 
+             Idade = idades)
+
+#Transformando a lista em um dataframe
+df = as.data.frame(lista)
+
+print(df)
+```
+
+## Operações Lógicas
+
+De início, devemos nos familiarizar com 5 operadores lógicos/reacionais: **\>**, **\<**, **==**, **!=**, **%in%**.
+
+O resultado imediato de uma operação lógica dessa natureza, como veremos, deve ser ou **TRUE**, ou **FALSE**. Estamos, no fim das contas, fazendo uma pergunta. *tal variável é menor do que esta?*; *Esse objeto é igual a este?*; *Existe esse elemento nessa lista?*. Vejamos como utilizar os operadores na prática:
+
+::: panel-tabset
+### \</\>
+
+**`<`**: menor que  
+**`<=`**: menor ou igual a  
+**`>`**: maior que  
+**`>=`**: maior ou igual a
+
+```{r}
+#Armazenando os valores 
+resultado1 = 5 < 2
+resultado2 = 10 > 5
+resultado3 = c(1,2,3,4,5) > 0
+resultado4 = c(1,2,3,4,5) > 1
+
+#retornando os resultados
+cat(
+  "Resultado1:", resultado1, "\n",
+  "Resultado2:", resultado2, "\n",
+  "Resultado3:", resultado3, "\n",
+  "Resultado4:", resultado4
+  )
+
+```
+
+### == / !=
+
+**==** testa se os valores são iguais **!=** testa se os valores são diferentes
+
+```{r}
+#Armazenando os valores 
+resultado1 = 10 == 10
+resultado2 = 10 != 10
+resultado3 = c(1,2,3,4,5) == 5
+resultado4 = c(1,2,3,4,5) != 5
+
+#retornando os resultados
+cat(
+  "Resultado1:", resultado1, "\n",
+  "Resultado2:", resultado2, "\n",
+  "Resultado3:", resultado3, "\n",
+  "Resultado4:", resultado4
+  )
+```
+
+### %in%
+
+**%in%** testa se um elemento pertence a um conjunto
+
+```{r}
+#Armazenando os valores 
+resultado1 = 3 %in% c(1,2,3,4,5)
+
+lista = list(Nomes = c("João","Pedro"),
+             Idade = c(22, 24))
+
+resultado2 = "João" %in% lista$Nome
+
+resultado3 = 30 %in% lista$Idade
+
+#retornando os resultados
+cat(
+  "Resultado1:", resultado1, "\n",
+  "Resultado2:", resultado2, "\n",
+  "Resultado3:", resultado3, "\n"
+  )
+```
+:::
+
+### Tabela Resumo
+
+| Grupo | Operador(es) | Significado | Exemplo | Resultado |
+|-------------|-------------|--------------------|---------------|-------------|
+| Menor/Maior | `<`, `>` | Menor que / Maior que | `3 < 5` | TRUE |
+| Igual/Diferente | `==`, `!=` | Igualdade / Diferença | `5 != 4` | TRUE |
+| Pertencimento | `%in%` | Testa se um valor pertence a um vetor | `"Clara" %in% c("Clara","João")` | TRUE |
+
+### Mais algumas aplicações
+
+Veremos ao longo do curso como essas operações são bastante uteis no tratamento de dados. Por ora, vamos ver mais algumas aplicações considerando mais dois operadores lógicos: **&** = e **\|** = ou
+
+```{r}
+
+resultado1 = (3 > 1) & (5 < 10)
+
+resultado2 = (3 > 1) & (5 < 2) # É verdade que 3 é maior do que 1 E 5 é menor do que 2?
+
+
+vetor = c(1,2,3,4,5)
+
+#perceba que estamos testando cada elemento do vetor 2 vezes. Se é maior do que um e menor do que 5
+
+resultado3 = vetor > 1 & vetor < 5
+
+resultado4 = vetor > 0 & vetor <= 1 # só deve haver um elemento em que isso é verdade...
+
+
+#printando os resultados
+cat(
+  "Resultado1:", resultado1, "\n",
+  "Resultado2:", resultado2, "\n",
+  "Resultado3:", resultado3, "\n",
+  "Resultado4:", resultado4
+  )
+
+
+```
+
+```{r}
+
+resultado1 = (3 > 1) | (5 < 10)
+
+resultado2 = (3 > 1) | (5 < 2) # É verdade que 3 é maior do que 1 OU 5 é menor do que 2?
+
+
+vetor = c(1,2,3,4,5)
+
+#perceba que estamos testando cada elemento do vetor 2 vezes. Se é maior do que um e menor do que 5
+
+resultado3 = vetor >= 2 | vetor %in% 1 # Perceba que todos vão ser TRUE, inclusive o 1 
+
+#printando os resultados
+cat(
+  "Resultado1:", resultado1, "\n",
+  "Resultado2:", resultado2, "\n",
+  "Resultado3:", resultado3, "\n"
+  )
+```
+
+## Estruturas de ajuda e documentação
+
+Aprender a programar em R não significa decorar todas as funções e pacotes. O essencial é saber onde procurar ajuda. O R já vem com várias ferramentas internas para documentação e exemplos, vejamos como acessá-las.
+
+**1.** O operador **`?`** ou **`help`**
+
+O sinal de interrogação é o caminho mais direto para abrir a ajuda de uma função. Ele exibe a documentação oficial, escrita pelos autores do pacote.
+
+```{r}
+#O que faz a função data.frame() ?
+
+# executar: ?data.frame()
+
+#O que faz a função sum() ?
+
+#executar: ?sum()
+
+```
+
+### Ouput ?data.frame()
+
+![](imagens/output_dataframe.png){fig-align="center" width="100%"}
+
+### Output ?sum()
+
+![](imagens/output_sum.png){fig-align="center" width="100%"}
+
+**2.** Utilizando **`example()`** para obter exemplos práticos.
+
+```{r}
+#exemplos da função sum()
+
+example("sum")
+
+```
+
+Vamos lidar, mais a frente, com pacotes com uma vasta gama de utilidades. Alguns desses pacotes disponibilizam documentações muito uteis e detalhadas. Consguimos acessa-las online facilmente, mas também conseguimos ter um resumo geral utilizando:
+
+**3.vignette**
+
+```{r}
+#Caso queiramos saber mais sobre o pacote ggplot2:
+
+#executar: vignette("ggplot2")
+
+```
+
+### Output vignette("ggplot2")
+
+![](imagens/output_ggplot.png){fig-align="center" width="100%"}
+
+
+Vejamos agora alguns exercícios, em ordem de difículdade 
+
+## Exercícios
+
+::: panel-tabset
+
+### Exercício 1
+
+**1.** Crie um vetor numérico com as idades: (20, 15, 45, 30, 50)  
+**2.** Crie um vetor de texto com as iniciais: (J, C, P, M, I)  
+**3.** Armazene a **média das idades** em um objeto qualquer.  
+**4.** Crie um `data.frame` com 2 colunas: uma com as idades e outra com as iniciais.  
+**5.** Construa a **coluna** *DIFF_IDADE* = Idade − Média.  
+**6.** Construa a coluna **TESTE** que seja `TRUE` quando `DIFF_IDADE >= 0` e `FALSE` caso contrário.  
+**7.** *Pergunta final:* quais são as iniciais em que `TESTE == TRUE`?
+
+#### RESPOSTA
+::: {.callout-tip collapse="true" title="Resposta"}
+```{r}
+idades   <- c(20, 15, 45, 30, 50)
+iniciais <- c("J", "C", "P", "M", "I")
+media_idades <- mean(idades)
+
+df <- data.frame(Nome = iniciais,
+                 Idade = idades)
+
+df$DIFF_IDADE <- df$Idade - media_idades
+df$TESTE      <- df$DIFF_IDADE >= 0
+
+df
+```
+:::
+
+---
+
+### Exercício 2
+
+**Com base no `data.frame` do Exercício 1, quais são respectivamente as iniciais com maior e menor idade?**
+
+#### DICA
+::: {.callout-note collapse="true" title="Dica"}
+- Consulte a documentação de `min()` e `max()` com `?min` e `?max` para entender como essas funções funcionam.  
+- Depois, use a ideia:  
+  ```r
+  df$Nome[df$Idade == X]
+  ```
+  (ou o mesmo raciocínio com `max()`).
+:::
+
+#### RESPOSTA
+::: {.callout-tip collapse="true" title="Resposta"}
+```{r}
+mais_jovem <- df$Nome[df$Idade == min(df$Idade)]
+mais_velho <- df$Nome[df$Idade == max(df$Idade)]
+
+paste0("A inicial mais velha é ", mais_velho,
+       " e a inicial mais jovem é ", mais_jovem)
+```
+:::
+
+### Exercício 3
+
+**Usando o `data.frame` criado no Exercício 1, selecione apenas as linhas correspondentes:**
+**- à inicial mais velha (maior idade)** 
+**- e à inicial mais nova (menor idade).**
+
+O resultado deve ser um novo `data.frame` contendo **somente essas duas iniciais**.  
+> Para isso, utilize a função **`subset()`**.
+
+#### DICA
+::: {.callout-note collapse="true" title="Dica"}
+- Leia a documentação da função com `?subset`.  
+- O argumento principal é `subset(x, condição)`, onde `x` é o `data.frame` e a `condição` define quais linhas devem ser mantidas.  
+- Combine as condições com `|` (OU lógico), por exemplo:  
+  ```r
+  subset(df, Idade == X | Idade == Y)
+  ```
+:::
+
+#### RESPOSTA
+::: {.callout-tip collapse="true" title="Resposta"}
+```{r}
+df_subset <- subset(df, Idade == min(df$Idade) | Idade == max(df$Idade))
+df_subset
+```
+:::
+
+:::
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
